@@ -1,0 +1,33 @@
+name: 'BOS API Prompt & Secret Guardrail'
+description: 'Offline CI scanner for prompt injection, Base64-obfuscated attacks, and leaked AI API keys in agent configs and prompts.'
+author: 'Varium AI'
+
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  paths:
+    description: 'Comma- or newline-separated file or directory paths to scan. Defaults to common AI prompt and coding-agent config paths.'
+    required: false
+    default: '.claude,.cursor,.cursorrules,.windsurfrules,CLAUDE.md,AGENTS.md,prompts,skills'
+  fail-on:
+    description: 'Minimum severity that causes a non-zero exit code: high, medium, or none.'
+    required: false
+    default: 'high'
+  exclude:
+    description: 'Comma-separated directory or file names to skip during recursive scans.'
+    required: false
+    default: '.git,node_modules,dist,build,vendor,coverage,__pycache__'
+
+outputs:
+  scanned-files:
+    description: 'Total number of files scanned.'
+  findings-count:
+    description: 'Total number of prompt-injection or credential findings detected.'
+  risk-level:
+    description: 'Overall risk level detected across scanned files (clean, medium, or high).'
+
+runs:
+  using: 'node20'
+  main: 'src/action.mjs'
