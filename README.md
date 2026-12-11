@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://github.com/varium-ai/bosapi">
-    <img src="https://raw.githubusercontent.com/varium-ai/bosapi/main/assets/readme/banner.png" alt="BOS API — Enterprise AI Gateway, Self-Hosted" width="100%">
+    <img src="https://raw.githubusercontent.com/varium-ai/.github/main/assets/banner.png" alt="BOS API — Enterprise AI Gateway, Self-Hosted" width="100%">
   </a>
 </p>
 
